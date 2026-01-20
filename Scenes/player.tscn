@@ -1,26 +1,17 @@
 [gd_scene load_steps=9 format=3 uid="uid://celweij8l5i65"]
 
+[ext_resource type="Texture2D" uid="uid://x8kb8v5q1em6" path="res://2D Pixel Dungeon Asset Pack/interface/square_left_4.png" id="1_3smsa"]
 [ext_resource type="Script" uid="uid://dcetnee1g3pi7" path="res://Scribts/player.gd" id="1_x3wgy"]
-[ext_resource type="Texture2D" uid="uid://dcjqlheiil3fh" path="res://2D Pixel Dungeon Asset Pack/character and tileset/Dungeon_Character_2.png" id="2_3smsa"]
 [ext_resource type="Texture2D" uid="uid://p2txn8e25d3g" path="res://2D Pixel Dungeon Asset Pack/Character_animation/priests_idle/priest1/v1/priest1_v1_1.png" id="3_8erm5"]
 [ext_resource type="Texture2D" uid="uid://b4k2hnl4hovjs" path="res://2D Pixel Dungeon Asset Pack/Character_animation/priests_idle/priest1/v1/priest1_v1_2.png" id="4_f1ek2"]
 [ext_resource type="Texture2D" uid="uid://drvktr62ss24k" path="res://2D Pixel Dungeon Asset Pack/Character_animation/priests_idle/priest1/v1/priest1_v1_3.png" id="5_tx1dd"]
 [ext_resource type="Texture2D" uid="uid://de70xdth6jqcq" path="res://2D Pixel Dungeon Asset Pack/Character_animation/priests_idle/priest1/v1/priest1_v1_4.png" id="6_gymyn"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_pu2lt"]
-atlas = ExtResource("2_3smsa")
-region = Rect2(64, 0, 16, 16)
+[sub_resource type="AtlasTexture" id="AtlasTexture_8erm5"]
+atlas = ExtResource("1_3smsa")
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ukyrk"]
 animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_pu2lt")
-}],
-"loop": true,
-"name": &"idle",
-"speed": 5.0
-}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("3_8erm5")
@@ -35,14 +26,19 @@ animations = [{
 "texture": ExtResource("6_gymyn")
 }],
 "loop": true,
-"name": &"walk",
+"name": &"idle",
 "speed": 5.0
 }]
 
-[node name="Player" type="Node2D"]
-scale = Vector2(5, 5)
+[node name="Player" type="Sprite2D"]
+texture = SubResource("AtlasTexture_8erm5")
 script = ExtResource("1_x3wgy")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_ukyrk")
 animation = &"idle"
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+target_position = Vector2(0, 16)
+collide_with_areas = true
+collide_with_bodies = false
